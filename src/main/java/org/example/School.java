@@ -17,9 +17,7 @@ public class School {
     }
 
     public void addStudents(List<Student> newStudents) {
-        newStudents.forEach(person -> {
-            students.put(person, schoolName);
-        });
+        newStudents.forEach(person -> students.put(person, schoolName));
     }
 
     public void removeStudent(Student student) {
@@ -34,14 +32,15 @@ public class School {
         System.out.println();
         students.keySet().forEach( person -> {
             if (person.getStudentID() == studentID) {
-                System.out.print(">>> With ID = " + studentID + " found the " + person);
+                System.out.print(">>> With ID = " + studentID + " in the school " + schoolName + " found the " + person);
             }
         });
 
-        System.out.println("!!! Student with ID = " + studentID + " not found!");
+        System.out.println("!!! Student with ID = " + studentID + " in the school " + schoolName + " not found!");
     }
 
     public void getAllStudents() {
+        System.out.println();
         System.out.println("_____ School " + schoolName + " has this students:_____");
         students.keySet().forEach(System.out::println);
     }
